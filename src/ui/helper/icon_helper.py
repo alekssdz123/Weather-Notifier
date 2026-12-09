@@ -1,10 +1,11 @@
 import sys
-import winreg
+if sys.platform == "win32":
+    import winreg
 import pathlib
 
 
 def get_windows_ui_theme() -> int:
-    REGISTRY_PATH = "Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
+    REGISTRY_PATH = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
 
     if sys.platform != "win32":
         return 1
